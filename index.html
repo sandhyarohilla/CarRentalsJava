@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VroomRent — Car Rentals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo">VR</span>
+        <span class="brand-name">VroomRent</span>
+      </div>
+      <nav class="nav">
+        <a href="#cars">Cars</a>
+        <a href="#booking">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-bg hero-bg-1"></div>
+    <div class="hero-bg hero-bg-2"></div>
+    <div class="container hero-content">
+      <h1>Drive your next adventure</h1>
+      <p>Choose from SUVs, Compact SUVs, and Hatchbacks with instant pricing.</p>
+      <a href="#cars" class="btn btn-primary">Browse Cars</a>
+    </div>
+  </section>
+
+  <main class="container main">
+    <section id="cars" class="cars">
+      <div class="section-head">
+        <h2>Browse by category</h2>
+        <div class="filters" role="tablist">
+          <button class="filter-btn active" data-filter="all" role="tab">All</button>
+          <button class="filter-btn" data-filter="suv" role="tab">SUV</button>
+          <button class="filter-btn" data-filter="compact-suv" role="tab">Compact SUV</button>
+          <button class="filter-btn" data-filter="hatchback" role="tab">Hatchback</button>
+        </div>
+      </div>
+
+      <div id="carGrid" class="grid"></div>
+    </section>
+
+    <section id="booking" class="booking">
+      <div class="booking-card" id="bookingCard">
+        <div class="booking-header">
+          <h3 id="selectedCarTitle">Select a car to book</h3>
+          <div class="price"><span id="selectedCarPrice">—</span></div>
+        </div>
+        <form id="bookingForm">
+          <input type="hidden" id="selectedCarId">
+          <div class="form-row two">
+            <div class="form-field">
+              <label for="fullName">Full name</label>
+              <input id="fullName" type="text" placeholder="Alex Johnson" required>
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone</label>
+              <input id="phone" type="tel" placeholder="+91 98765 43210" required>
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="alex@email.com" required>
+            </div>
+            <div class="form-field">
+              <label for="pickupLocation">Pickup location</label>
+              <input id="pickupLocation" type="text" placeholder="Bandra, Mumbai" required>
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="form-field">
+              <label for="pickupDate">Pickup</label>
+              <input id="pickupDate" type="datetime-local" required>
+            </div>
+            <div class="form-field">
+              <label for="returnDate">Return</label>
+              <input id="returnDate" type="datetime-local" required>
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="summary">
+              <div>Days: <strong id="daysCount">0</strong></div>
+              <div>Total: <strong id="totalPrice">₹0</strong></div>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn" disabled>Request Booking</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> VroomRent</span>
+      <span>Sample demo UI</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

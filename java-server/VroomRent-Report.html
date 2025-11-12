@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Project Report: VroomRent — Car Rental Web App</title>
+  <style>
+    body{font-family:Segoe UI,Arial,sans-serif;line-height:1.6;color:#0f172a;margin:40px;background:#fff}
+    h1,h2,h3{color:#0b1020;margin:0 0 8px}
+    h1{font-size:28px}
+    h2{font-size:20px;margin-top:22px}
+    h3{font-size:16px;margin-top:14px}
+    .meta{color:#475569;margin-bottom:18px}
+    .section{margin:14px 0 6px}
+    .code{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;font-family:Consolas,Monaco,monospace;white-space:pre-wrap}
+    ul{margin:8px 0 8px 22px}
+    li{margin:4px 0}
+    .tag{display:inline-block;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:2px 8px;border-radius:999px;margin-right:6px;font-size:12px}
+    .kbd{font-family:Consolas,monospace;background:#f1f5f9;border:1px solid #e2e8f0;padding:0 6px;border-radius:4px}
+    table{border-collapse:collapse;width:100%;}
+    th,td{border:1px solid #e5e7eb;padding:8px;text-align:left}
+    th{background:#f8fafc}
+  </style>
+</head>
+<body>
+  <h1>Project Report: VroomRent — Car Rental Web App</h1>
+  <div class="meta">Date: 2025-11-11 • Backend: Java (HttpServer) • Frontend: HTML/CSS/JS</div>
+
+  <div class="section">
+    <h2>Overview</h2>
+    <p>VroomRent is a demo car rental web app featuring a browsable catalog with animations, dynamic car images, and a booking form that posts to a Java backend. The server serves static assets and exposes a minimal JSON API for bookings.</p>
+  </div>
+
+  <div class="section">
+    <h2>Tech Stack</h2>
+    <ul>
+      <li><strong>Backend</strong>: Java 17+, <span class="kbd">com.sun.net.httpserver.HttpServer</span></li>
+      <li><strong>Frontend</strong>: HTML, CSS (custom), Vanilla JavaScript</li>
+      <li><strong>Runtime</strong>: Windows, Java JDK installed</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Features</h2>
+    <ul>
+      <li>Animated hero, reveal-on-scroll cards, and hover image zoom.</li>
+      <li>Car catalog with categories: <span class="tag">SUV</span><span class="tag">Compact SUV</span><span class="tag">Hatchback</span>.</li>
+      <li>Dynamic images retrieved by car name (Unsplash Source API).</li>
+      <li>Booking form with live day and total price calculation.</li>
+      <li>In-memory storage of booking requests with generated <em>id</em> and <em>createdAt</em>.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>System Design</h2>
+    <h3>Backend</h3>
+    <ul>
+      <li><strong>Entry</strong>: <span class="kbd">java-server/src/CarRentalServer.java</span></li>
+      <li><strong>StaticHandler</strong>: Serves files under <span class="kbd">static/</span>. Root <span class="kbd">/</span> maps to <span class="kbd">static/index.html</span>.</li>
+      <li><strong>BookingHandler</strong>:
+        <ul>
+          <li><span class="kbd">GET /api/bookings</span> → returns JSON array of bookings.</li>
+          <li><span class="kbd">POST /api/bookings</span> → appends a booking; server adds <span class="kbd">id</span> and <span class="kbd">createdAt</span>.</li>
+          <li>CORS for <span class="kbd">GET, POST, OPTIONS</span>.</li>
+        </ul>
+      </li>
+      <li><strong>Port</strong>: Configurable via system property/env <span class="kbd">PORT</span>, default <span class="kbd">8080</span>.</li>
+    </ul>
+
+    <h3>Frontend</h3>
+    <ul>
+      <li><strong>index.html</strong>: Structure for hero, catalog, booking, and footer.</li>
+      <li><strong>styles.css</strong>: Modern theme, animated hero, reveal-on-scroll, responsive grid.</li>
+      <li><strong>script.js</strong>: Renders car grid, fetches images by name, filters, booking submission, and toasts.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>API</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Path</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>GET</td><td>/api/bookings</td><td>Retrieve bookings as JSON array.</td></tr>
+        <tr><td>POST</td><td>/api/bookings</td><td>Create booking; server appends id and createdAt fields.</td></tr>
+        <tr><td>OPTIONS</td><td>/api/bookings</td><td>CORS preflight.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Run Instructions</h2>
+    <div class="code">javac -d out src\CarRentalServer.java
+java -DPORT=8090 -cp out CarRentalServer
+http://localhost:8090</div>
+  </div>
+
+  <div class="section">
+    <h2>Testing Checklist</h2>
+    <ul>
+      <li>Cars render with images; filters switch categories.</li>
+      <li>Selecting a car enables booking and shows price.</li>
+      <li>Dates compute days and total correctly.</li>
+      <li>POST to <span class="kbd">/api/bookings</span> returns an object with id and createdAt.</li>
+      <li>GET <span class="kbd">/api/bookings</span> lists submitted bookings.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Limitations</h2>
+    <ul>
+      <li>In-memory storage (no persistence).</li>
+      <li>External images require internet and may vary.</li>
+      <li>No authentication and minimal validation.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Future Enhancements</h2>
+    <ul>
+      <li>Persist bookings using a database.</li>
+      <li>Ship local image assets for consistent visuals.</li>
+      <li>Admin dashboard and booking management.</li>
+      <li>Stronger validation and security headers.</li>
+    </ul>
+  </div>
+</body>
+</html>
